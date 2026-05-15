@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Research Questionnaire — Combating Heretical Teachings Among Gen Z | Ibadan North LGA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════
+   ROOT & RESET
+════════════════════════════════ */
+:root{
+  --ink:       #141008;
+  --deep:      #1c1408;
+  --gold:      #b07d1a;
+  --gold-lt:   #d4a030;
+  --gold-glow: rgba(176,125,26,0.18);
+  --cream:     #faf5ea;
+  --warm:      #f5ede0;
+  --parchment: #ede4d0;
+  --white:     #fffdf8;
+  --border:    #e0d4b8;
+  --muted:     #7a6d5a;
+  --red:       #7a1a1a;
+  --red-lt:    #a02222;
+  --green:     #1e5c3a;
+  --shadow-sm: 0 2px 10px rgba(20,16,8,.08);
+  --shadow-md: 0 4px 24px rgba(20,16,8,.12);
+  --shadow-lg: 0 8px 40px rgba(20,16,8,.16);
+  --r:         14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ════════════════════════════════
+   STICKY PROGRESS HEADER
+════════════════════════════════ */
+#sticky-header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(250,245,234,0.94);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:11px 24px 10px;
+}
+.prog-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:8px;
+}
+.prog-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+}
+.prog-fraction{
+  font-size:.75rem;font-weight:600;color:var(--gold);
+  letter-spacing:.06em;
+}
+.prog-bar-bg{
+  height:5px;background:var(--parchment);border-radius:99px;overflow:hidden;
+}
+.prog-bar-fill{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt));
+  transition:width .55s cubic-bezier(.4,0,.2,1);
+}
+
+/* ════════════════════════════════
+   PAGE HERO
+════════════════════════════════ */
+#page-hero{
+  max-width:780px;margin:0 auto;
+  padding:108px 24px 0;
+  text-align:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(176,125,26,.4);
+  border-radius:99px;padding:5px 16px;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;
+}
+.eyebrow span{opacity:.5;}
+#page-hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3rem);
+  font-weight:700;line-height:1.18;
+  color:var(--ink);margin-bottom:14px;
+}
+#page-hero h1 em{color:var(--red);font-style:italic;}
+#page-hero .hero-sub{
+  font-size:.95rem;color:var(--muted);line-height:1.75;
+  max-width:560px;margin:0 auto 28px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px;}
+.chip{
+  background:rgba(176,125,26,.1);border:1px solid rgba(176,125,26,.25);
+  border-radius:99px;padding:5px 13px;
+  font-size:.78rem;color:var(--gold);font-weight:500;
+}
+.notice-box{
+  background:linear-gradient(135deg,rgba(30,92,58,.07),rgba(30,92,58,.03));
+  border:1px solid rgba(30,92,58,.2);border-radius:12px;
+  padding:20px 26px;text-align:left;margin-bottom:52px;
+  font-size:.87rem;color:#1e3d2a;line-height:1.75;
+}
+.notice-box strong{
+  display:block;font-size:.9rem;margin-bottom:6px;color:var(--green);
+}
+
+/* ════════════════════════════════
+   FORM WRAPPER
+════════════════════════════════ */
+#form-wrap{max-width:780px;margin:0 auto;padding:0 24px 100px;}
+
+/* ════════════════════════════════
+   SECTION CARDS
+════════════════════════════════ */
+.sec-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  margin-bottom:28px;
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  display:none;
+}
+.sec-card.visible{
+  display:block;
+  animation:riseIn .38s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(22px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Section header */
+.sec-hd{
+  background:linear-gradient(135deg,var(--deep) 0%,#2a1e0a 100%);
+  padding:26px 32px;
+  position:relative;overflow:hidden;
+}
+.sec-hd::after{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(176,125,26,.07);pointer-events:none;
+}
+.sec-hd .sec-eyebrow{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-lt);margin-bottom:7px;font-weight:600;
+}
+.sec-hd h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;color:#fff;line-height:1.25;
+}
+.sec-hd p{
+  font-size:.83rem;color:rgba(255,255,255,.58);
+  margin-top:8px;line-height:1.65;
+}
+
+/* Section body */
+.sec-body{padding:30px 32px;}
+
+/* Likert key */
+.lk-key{
+  display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;
+}
+.lk-key-item{
+  background:var(--warm);border:1px solid var(--border);
+  border-radius:6px;padding:3px 11px;
+  font-size:.76rem;color:var(--muted);
+}
+.lk-key-item b{color:var(--gold);}
+
+/* ════════════════════════════════
+   QUESTION GROUPS
+════════════════════════════════ */
+.q-grp{margin-bottom:26px;}
+.q-grp:last-child{margin-bottom:0;}
+.q-divider{border:none;border-top:1px dashed var(--border);margin:22px 0;}
+
+.q-label{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:.94rem;font-weight:500;color:var(--ink);
+  line-height:1.55;margin-bottom:13px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:#fff;
+  font-family:'Cormorant Garamond',serif;
+  font-size:.82rem;font-weight:700;flex-shrink:0;margin-top:1px;
+}
+
+/* Radio pill grid */
+.pill-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{
+  display:flex;align-items:center;gap:9px;
+  background:var(--warm);border:1.5px solid var(--border);
+  border-radius:9px;padding:10px 16px;
+  cursor:pointer;transition:all .17s ease;
+  font-size:.87rem;color:var(--ink);user-select:none;
+}
+.pill:hover{border-color:var(--gold);background:rgba(176,125,26,.06);}
+.pill.on{
+  border-color:var(--gold);
+  background:rgba(176,125,26,.1);font-weight:500;
+}
+.pill input{position:absolute;opacity:0;pointer-events:none;}
+.dot{
+  width:16px;height:16px;border-radius:50%;
+  border:2px solid var(--border);flex-shrink:0;
+  transition:all .17s;
+}
+.pill.on .dot{
+  background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(176,125,26,.22);
+}
+
+/* Textarea */
+.ta{
+  width:100%;min-height:96px;
+  border:1.5px solid var(--border);border-radius:10px;
+  padding:13px 16px;font-family:'DM Sans',sans-serif;
+  font-size:.91rem;color:var(--ink);background:var(--warm);
+  resize:vertical;outline:none;transition:border-color .18s;line-height:1.65;
+}
+.ta:focus{border-color:var(--gold);}
+
+/* Error states */
+.err-msg{
+  display:none;font-size:.78rem;
+  color:var(--red-lt);margin-top:6px;
+}
+.q-grp.bad .err-msg{display:block;}
+.q-grp.bad .pill:first-of-type{border-color:rgba(160,34,34,.4);}
+.q-grp.bad .ta{border-color:rgba(160,34,34,.4);}
+
+/* ════════════════════════════════
+   LIKERT TABLE
+════════════════════════════════ */
+.lk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.lk-table{
+  width:100%;border-collapse:collapse;
+  min-width:520px;
+}
+.lk-table thead th{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.8rem;letter-spacing:.07em;font-weight:700;
+  color:var(--muted);padding:8px 5px;text-align:center;
+  border-bottom:2px solid var(--border);
+}
+.lk-table thead th:first-child{text-align:left;padding-left:2px;min-width:300px;}
+.lk-table tbody tr{
+  border-bottom:1px solid rgba(224,212,184,.5);
+  transition:background .15s;
+}
+.lk-table tbody tr:last-child{border-bottom:none;}
+.lk-table tbody tr:hover{background:rgba(176,125,26,.025);}
+.lk-table tbody td{
+  padding:13px 5px;
+  text-align:center;vertical-align:middle;
+}
+.lk-table tbody td:first-child{
+  text-align:left;padding-left:2px;padding-right:14px;
+  font-size:.87rem;line-height:1.55;color:var(--ink);
+}
+.row-n{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;color:var(--gold);
+  margin-right:6px;font-size:.92rem;
+}
+.lk-radio{
+  appearance:none;-webkit-appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid var(--border);cursor:pointer;
+  display:block;margin:0 auto;
+  transition:all .17s;
+}
+.lk-radio:hover{border-color:var(--gold);}
+.lk-radio:checked{
+  background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(176,125,26,.22);
+}
+/* highlight row when answered */
+.lk-table tbody tr.answered{background:rgba(176,125,26,.035);}
+
+/* ════════════════════════════════
+   NAV ROW
+════════════════════════════════ */
+.nav-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px 26px;
+  border-top:1px solid var(--border);
+  background:rgba(245,237,224,.4);
+}
+.nav-info{font-size:.8rem;color:var(--muted);}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 26px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;border:none;transition:all .22s ease;letter-spacing:.02em;
+}
+.btn-prev{
+  background:transparent;color:var(--muted);
+  border:1.5px solid var(--border);
+}
+.btn-prev:hover{background:var(--warm);color:var(--ink);border-color:var(--gold);}
+.btn-next{
+  background:linear-gradient(135deg,var(--deep),#3a2c10);
+  color:var(--gold-lt);
+  box-shadow:0 4px 16px rgba(20,16,8,.22);
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(20,16,8,.3);}
+.btn-submit{
+  background:linear-gradient(135deg,var(--red),var(--red-lt));
+  color:#fff;box-shadow:0 4px 16px rgba(122,26,26,.28);
+}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(122,26,26,.38);}
+
+/* ════════════════════════════════
+   THANK YOU SCREEN
+════════════════════════════════ */
+#ty-screen{
+  display:none;
+  max-width:580px;margin:130px auto 80px;
+  padding:0 24px;text-align:center;
+}
+.ty-ring{
+  width:80px;height:80px;border-radius:50%;
+  margin:0 auto 28px;
+  background:linear-gradient(135deg,rgba(30,92,58,.12),rgba(30,92,58,.04));
+  border:2px solid rgba(30,92,58,.28);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;
+}
+#ty-screen h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:700;color:var(--ink);margin-bottom:16px;
+}
+#ty-screen p{
+  font-size:.92rem;color:var(--muted);line-height:1.85;margin-bottom:10px;
+}
+.ty-verse{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.1rem;color:var(--gold);
+  margin-top:28px;line-height:1.7;
+}
+.ty-dl-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--gold-lt);
+  border:none;border-radius:10px;padding:12px 28px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;margin-top:28px;
+  box-shadow:var(--shadow-md);
+  transition:all .22s;
+}
+.ty-dl-btn:hover{transform:translateY(-1px);}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:600px){
+  .sec-hd,.sec-body,.nav-row{padding-left:18px;padding-right:18px;}
+  .lk-table tbody td:first-child{font-size:.82rem;}
+  .btn{padding:10px 18px;font-size:.84rem;}
+}
+
+/* ════════════════════════════════
+   SCROLLBAR
+════════════════════════════════ */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--warm);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- ── STICKY PROGRESS ── -->
+<div id="sticky-header">
+  <div class="prog-top">
+    <span class="prog-title" id="prog-title">Section A — Demographic Information</span>
+    <span class="prog-fraction" id="prog-frac">1 / 7</span>
+  </div>
+  <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- ── HERO ── -->
+<div id="page-hero">
+  <div class="eyebrow">📖 <span>|</span> Diploma in Theology · Research Survey</div>
+  <h1>Combating Heretical Teachings<br>Among <em>"Gen Z"</em><br>in Ibadan North LGA</h1>
+  <p class="hero-sub">Prospects and Solutions — A Research Questionnaire for Church Members, Youth Leaders, and Pastors in Ibadan North Local Government Area, Oyo State, Nigeria</p>
+  <div class="chips">
+    <span class="chip">📋 7 Sections</span>
+    <span class="chip">✍️ 50 Structured Items</span>
+    <span class="chip">💬 5 Open Questions</span>
+    <span class="chip">⏱ 15–20 Minutes</span>
+    <span class="chip">🔒 Strictly Confidential</span>
+  </div>
+  <div class="notice-box">
+    <strong>Dear Respondent,</strong>
+    You are respectfully invited to participate in this academic research being conducted in partial fulfilment of the requirements for the award of a <strong>Diploma in Theology</strong>. The study focuses on heretical teachings among Generation Z within churches in <strong>Ibadan North LGA, Oyo State, Nigeria</strong>. Your honest responses are vital. All information is treated with <strong>strict confidentiality</strong> and used solely for academic purposes. Your identity will not be disclosed at any point. Participation is entirely voluntary. The questionnaire takes approximately <strong>15–20 minutes</strong> to complete.
+  </div>
+</div>
+
+<!-- ── FORM ── -->
+<div id="form-wrap">
+<form id="survey" novalidate>
+
+<!-- ══════════════════════════════
+     SECTION A — DEMOGRAPHICS
+══════════════════════════════ -->
+<div class="sec-card visible" id="sec-A">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section A</div>
+    <h2>Demographic Information</h2>
+    <p>Please tick (✓) the most appropriate response for each item below.</p>
+  </div>
+  <div class="sec-body">
+
+    <div class="q-grp" id="gA1">
+      <div class="q-label"><span class="q-num">1</span>Gender</div>
+      <div class="pill-grid" data-name="gender" data-type="radio">
+        <label class="pill"><input type="radio" name="gender" value="Male"/><span class="dot"></span>Male</label>
+        <label class="pill"><input type="radio" name="gender" value="Female"/><span class="dot"></span>Female</label>
+        <label class="pill"><input type="radio" name="gender" value="Prefer not to say"/><span class="dot"></span>Prefer not to say</label>
+      </div>
+      <p class="err-msg">⚠ Please select an option to continue.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gA2">
+      <div class="q-label"><span class="q-num">2</span>Age Bracket</div>
+      <div class="pill-grid" data-name="age" data-type="radio">
+        <label class="pill"><input type="radio" name="age" value="14-17"/><span class="dot"></span>14 – 17 years</label>
+        <label class="pill"><input type="radio" name="age" value="18-21"/><span class="dot"></span>18 – 21 years</label>
+        <label class="pill"><input type="radio" name="age" value="22-25"/><span class="dot"></span>22 – 25 years</label>
+        <label class="pill"><input type="radio" name="age" value="26-29"/><span class="dot"></span>26 – 29 years</label>
+      </div>
+      <p class="err-msg">⚠ Please select an option to continue.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gA3">
+      <div class="q-label"><span class="q-num">3</span>Highest Educational Qualification</div>
+      <div class="pill-grid" data-name="edu" data-type="radio">
+        <label class="pill"><input type="radio" name="edu" value="Secondary (WAEC/NECO)"/><span class="dot"></span>Secondary (WAEC/NECO)</label>
+        <label class="pill"><input type="radio" name="edu" value="OND/NCE"/><span class="dot"></span>OND / NCE</label>
+        <label class="pill"><input type="radio" name="edu" value="HND/BSc/BA"/><span class="dot"></span>HND / B.Sc. / B.A.</label>
+        <label class="pill"><input type="radio" name="edu" value="Postgraduate"/><span class="dot"></span>Postgraduate (M.Sc./Ph.D.)</label>
+        <label class="pill"><input type="radio" name="edu" value="Theological/Bible College"/><span class="dot"></span>Theological / Bible College Diploma</label>
+      </div>
+      <p class="err-msg">⚠ Please select an option to continue.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gA4">
+      <div class="q-label"><span class="q-num">4</span>Church Denomination</div>
+      <div class="pill-grid" data-name="denom" data-type="radio">
+        <label class="pill"><input type="radio" name="denom" value="Pentecostal"/><span class="dot"></span>Pentecostal</label>
+        <label class="pill"><input type="radio" name="denom" value="Anglican"/><span class="dot"></span>Anglican</label>
+        <label class="pill"><input type="radio" name="denom" value="Baptist/Methodist"/><span class="dot"></span>Baptist / Methodist</label>
+        <label class="pill"><input type="radio" name="denom" value="Roman Catholic"/><span class="dot"></span>Roman Catholic</label>
+        <label class="pill"><input type="radio" name="denom" value="Charismatic/Independent"/><span class="dot"></span>Charismatic / Independent</label>
+        <label class="pill"><input type="radio" name="denom" value="Other"/><span class="dot"></span>Other</label>
+      </div>
+      <p class="err-msg">⚠ Please select an option to continue.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gA5">
+      <div class="q-label"><span class="q-num">5</span>How long have you been a Christian?</div>
+      <div class="pill-grid" data-name="faith_yrs" data-type="radio">
+        <label class="pill"><input type="radio" name="faith_yrs" value="Less than 2 years"/><span class="dot"></span>Less than 2 years</label>
+        <label class="pill"><input type="radio" name="faith_yrs" value="2-5 years"/><span class="dot"></span>2 – 5 years</label>
+        <label class="pill"><input type="radio" name="faith_yrs" value="6-10 years"/><span class="dot"></span>6 – 10 years</label>
+        <label class="pill"><input type="radio" name="faith_yrs" value="More than 10 years"/><span class="dot"></span>More than 10 years</label>
+      </div>
+      <p class="err-msg">⚠ Please select an option to continue.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gA6">
+      <div class="q-label"><span class="q-num">6</span>What is your role in the church?</div>
+      <div class="pill-grid" data-name="role" data-type="radio">
+        <label class="pill"><input type="radio" name="role" value="Regular Member"/><span class="dot"></span>Regular Member</label>
+        <label class="pill"><input type="radio" name="role" value="Youth/Gen Z Member"/><span class="dot"></span>Youth / Gen Z Member</label>
+        <label class="pill"><input type="radio" name="role" value="Youth Leader/Worker"/><span class="dot"></span>Youth Leader / Worker</label>
+        <label class="pill"><input type="radio" name="role" value="Pastor/Asst Pastor"/><span class="dot"></span>Pastor / Asst. Pastor</label>
+        <label class="pill"><input type="radio" name="role" value="Elder/Deacon/Deaconess"/><span class="dot"></span>Elder / Deacon / Deaconess</label>
+      </div>
+      <p class="err-msg">⚠ Please select an option to continue.</p>
+    </div>
+
+  </div>
+  <div class="nav-row">
+    <span class="nav-info">Section 1 of 7 · Required</span>
+    <button type="button" class="btn btn-next" onclick="nextSec('A','B')">Next Section →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SECTION B
+══════════════════════════════ -->
+<div class="sec-card" id="sec-B">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section B</div>
+    <h2>Awareness &amp; Identification of Heretical Teachings</h2>
+    <p>Indicate your level of agreement with each statement below. Please answer every item.</p>
+  </div>
+  <div class="sec-body">
+    <div class="lk-key">
+      <span class="lk-key-item"><b>SA</b> Strongly Agree</span>
+      <span class="lk-key-item"><b>A</b> Agree</span>
+      <span class="lk-key-item"><b>U</b> Undecided</span>
+      <span class="lk-key-item"><b>D</b> Disagree</span>
+      <span class="lk-key-item"><b>SD</b> Strongly Disagree</span>
+    </div>
+    <div class="lk-wrap"><table class="lk-table" id="tB">
+      <thead><tr><th>Statement</th><th>SA</th><th>A</th><th>U</th><th>D</th><th>SD</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn btn-prev" onclick="prevSec('B','A')">← Previous</button>
+    <span class="nav-info">Section 2 of 7</span>
+    <button type="button" class="btn btn-next" onclick="nextSec('B','C')">Next Section →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SECTION C
+══════════════════════════════ -->
+<div class="sec-card" id="sec-C">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section C</div>
+    <h2>Factors Contributing to Gen Z Susceptibility</h2>
+    <p>Indicate your level of agreement with each factor below.</p>
+  </div>
+  <div class="sec-body">
+    <div class="lk-key">
+      <span class="lk-key-item"><b>SA</b> Strongly Agree</span>
+      <span class="lk-key-item"><b>A</b> Agree</span>
+      <span class="lk-key-item"><b>U</b> Undecided</span>
+      <span class="lk-key-item"><b>D</b> Disagree</span>
+      <span class="lk-key-item"><b>SD</b> Strongly Disagree</span>
+    </div>
+    <div class="lk-wrap"><table class="lk-table" id="tC">
+      <thead><tr><th>Statement</th><th>SA</th><th>A</th><th>U</th><th>D</th><th>SD</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn btn-prev" onclick="prevSec('C','B')">← Previous</button>
+    <span class="nav-info">Section 3 of 7</span>
+    <button type="button" class="btn btn-next" onclick="nextSec('C','D')">Next Section →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SECTION D
+══════════════════════════════ -->
+<div class="sec-card" id="sec-D">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section D</div>
+    <h2>Impact of Heretical Teachings on the Spiritual Life of Gen Z</h2>
+    <p>Indicate how frequently you have observed each of the following effects among Gen Z in Ibadan North LGA.</p>
+  </div>
+  <div class="sec-body">
+    <div class="lk-key">
+      <span class="lk-key-item"><b>VO</b> Very Often</span>
+      <span class="lk-key-item"><b>O</b> Often</span>
+      <span class="lk-key-item"><b>S</b> Sometimes</span>
+      <span class="lk-key-item"><b>R</b> Rarely</span>
+      <span class="lk-key-item"><b>N</b> Never</span>
+    </div>
+    <div class="lk-wrap"><table class="lk-table" id="tD">
+      <thead><tr><th>Observable Effect</th><th>VO</th><th>O</th><th>S</th><th>R</th><th>N</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn btn-prev" onclick="prevSec('D','C')">← Previous</button>
+    <span class="nav-info">Section 4 of 7</span>
+    <button type="button" class="btn btn-next" onclick="nextSec('D','E')">Next Section →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SECTION E
+══════════════════════════════ -->
+<div class="sec-card" id="sec-E">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section E</div>
+    <h2>Current Church Response to Heretical Teachings Among Gen Z</h2>
+    <p>Indicate your level of agreement with each statement about how churches in Ibadan North LGA are currently responding.</p>
+  </div>
+  <div class="sec-body">
+    <div class="lk-key">
+      <span class="lk-key-item"><b>SA</b> Strongly Agree</span>
+      <span class="lk-key-item"><b>A</b> Agree</span>
+      <span class="lk-key-item"><b>U</b> Undecided</span>
+      <span class="lk-key-item"><b>D</b> Disagree</span>
+      <span class="lk-key-item"><b>SD</b> Strongly Disagree</span>
+    </div>
+    <div class="lk-wrap"><table class="lk-table" id="tE">
+      <thead><tr><th>Statement</th><th>SA</th><th>A</th><th>U</th><th>D</th><th>SD</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn btn-prev" onclick="prevSec('E','D')">← Previous</button>
+    <span class="nav-info">Section 5 of 7</span>
+    <button type="button" class="btn btn-next" onclick="nextSec('E','F')">Next Section →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SECTION F
+══════════════════════════════ -->
+<div class="sec-card" id="sec-F">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section F</div>
+    <h2>Prospects &amp; Solutions for Combating Heretical Teachings</h2>
+    <p>Indicate your level of agreement with each proposed solution for combating heretical teachings among Gen Z in Ibadan North LGA.</p>
+  </div>
+  <div class="sec-body">
+    <div class="lk-key">
+      <span class="lk-key-item"><b>SA</b> Strongly Agree</span>
+      <span class="lk-key-item"><b>A</b> Agree</span>
+      <span class="lk-key-item"><b>U</b> Undecided</span>
+      <span class="lk-key-item"><b>D</b> Disagree</span>
+      <span class="lk-key-item"><b>SD</b> Strongly Disagree</span>
+    </div>
+    <div class="lk-wrap"><table class="lk-table" id="tF">
+      <thead><tr><th>Proposed Solution</th><th>SA</th><th>A</th><th>U</th><th>D</th><th>SD</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn btn-prev" onclick="prevSec('F','E')">← Previous</button>
+    <span class="nav-info">Section 6 of 7</span>
+    <button type="button" class="btn btn-next" onclick="nextSec('F','G')">Next Section →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SECTION G — OPEN-ENDED
+══════════════════════════════ -->
+<div class="sec-card" id="sec-G">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">Section G</div>
+    <h2>Open-Ended Questions</h2>
+    <p>Please provide brief and honest answers in the spaces below. Your personal experience and pastoral perspective are highly valued.</p>
+  </div>
+  <div class="sec-body">
+
+    <div class="q-grp" id="gG1">
+      <div class="q-label"><span class="q-num">G1</span>In your personal observation, which heretical teaching is MOST prevalent among Gen Z in Ibadan North LGA? Please describe it briefly.</div>
+      <textarea class="ta" name="G1" placeholder="Write your response here…" rows="4"></textarea>
+      <p class="err-msg">⚠ Please provide a response to this required question.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gG2">
+      <div class="q-label"><span class="q-num">G2</span>What do you consider to be the single most significant factor that makes Gen Z in your church/community vulnerable to heretical teachings?</div>
+      <textarea class="ta" name="G2" placeholder="Write your response here…" rows="4"></textarea>
+      <p class="err-msg">⚠ Please provide a response to this required question.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gG3">
+      <div class="q-label"><span class="q-num">G3</span>What specific action or programme has your church implemented (or plans to implement) to address the spread of heretical teachings among Gen Z?</div>
+      <textarea class="ta" name="G3" placeholder="Write your response here…" rows="4"></textarea>
+      <p class="err-msg">⚠ Please provide a response to this required question.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gG4">
+      <div class="q-label"><span class="q-num">G4</span>What, in your opinion, is the most effective solution for combating heretical teachings among Gen Z in Ibadan North LGA? Please explain.</div>
+      <textarea class="ta" name="G4" placeholder="Write your response here…" rows="4"></textarea>
+      <p class="err-msg">⚠ Please provide a response to this required question.</p>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-grp" id="gG5">
+      <div class="q-label"><span class="q-num">G5</span>Any additional observations, recommendations, or information you would like to share regarding this study? <em style="font-weight:300;font-size:.85rem;color:var(--muted)">(Optional)</em></div>
+      <textarea class="ta" name="G5" placeholder="Optional — write your response here…" rows="4"></textarea>
+    </div>
+
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn btn-prev" onclick="prevSec('G','F')">← Previous</button>
+    <span class="nav-info">Section 7 of 7 · Final</span>
+    <button type="button" class="btn btn-submit" onclick="submitForm()">Submit Questionnaire ✓</button>
+  </div>
+</div>
+
+</form>
+</div><!-- /form-wrap -->
+
+<!-- ── THANK YOU ── -->
+<div id="ty-screen">
+  <div class="ty-ring">🙏</div>
+  <h2>Thank You!</h2>
+  <p>Your response has been successfully recorded. Your honest contribution to this research is deeply appreciated and will help the Church in Ibadan North LGA develop meaningful, biblical solutions for Gen Z.</p>
+  <p>May God richly bless you for your time and faithfulness.</p>
+  <p class="ty-verse">"Contend earnestly for the faith which was once for all delivered to the saints."<br/><strong>— Jude 1:3 (NKJV)</strong></p>
+  <button class="ty-dl-btn" onclick="downloadResponses()">⬇ Download My Responses (JSON)</button>
+</div>
+
+<!-- ════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════ -->
+<script>
+/* ── QUESTION DATA ── */
+const qB = [
+  {id:'B1', t:'I am aware that heretical (false) teachings exist within churches in Ibadan North LGA.'},
+  {id:'B2', t:'I have personally encountered Gen Z members who hold beliefs that contradict the core teachings of the Bible.'},
+  {id:'B3', t:'Prosperity gospel (the idea that God guarantees wealth and health to all faithful Christians) is a common false teaching among Gen Z in my church/community.'},
+  {id:'B4', t:'Hyper-grace theology (the belief that Christians are completely free from any moral obligation or need to confess sin) is prevalent among Gen Z in my church/community.'},
+  {id:'B5', t:'New Age practices (astrology, manifestation, crystal healing) are being combined with Christianity by Gen Z in my church/community.'},
+  {id:'B6', t:'Anti-Trinitarian teachings (denying the three persons of the Godhead) are found among Gen Z in my church/community.'},
+  {id:'B7', t:'Universalism (the belief that all people will eventually be saved regardless of faith in Christ) is gaining acceptance among Gen Z in my area.'},
+  {id:'B8', t:'Syncretism (mixing Christian beliefs with African traditional religion or other spiritual practices) is a challenge among Gen Z church members.'},
+  {id:'B9', t:'Many Gen Z church members I know cannot clearly distinguish orthodox Christian doctrine from heretical teachings.'},
+  {id:'B10',t:'Heretical teachings are more widespread among Gen Z today than they were five years ago.'},
+];
+const qC = [
+  {id:'C1', t:'Biblical illiteracy (lack of adequate knowledge of Scripture) is a major reason Gen Z is susceptible to heretical teachings.'},
+  {id:'C2', t:'The absence of strong doctrinal teaching programmes in many churches makes Gen Z vulnerable to false doctrines.'},
+  {id:'C3', t:'Social media platforms (YouTube, TikTok, Instagram, etc.) are the primary channels through which heretical teachings reach Gen Z.'},
+  {id:'C4', t:'Many Gen Z members prefer online spiritual content to regular church attendance and sound pastoral teaching.'},
+  {id:'C5', t:'The desire for financial prosperity makes Gen Z susceptible to prosperity gospel and other materially-focused false doctrines.'},
+  {id:'C6', t:'Peer pressure and the desire for social acceptance within online communities drive Gen Z toward heretical beliefs.'},
+  {id:'C7', t:'A lack of trust in the institutional Church and its leadership makes Gen Z more open to alternative theological voices.'},
+  {id:'C8', t:'The postmodern belief that all spiritual paths are equally valid weakens Gen Z\'s commitment to orthodox Christian doctrine.'},
+  {id:'C9', t:'Inadequate mentorship and discipleship within local churches leaves Gen Z spiritually vulnerable.'},
+  {id:'C10',t:'The entertainment-driven approach to worship in many churches reduces doctrinal seriousness among Gen Z.'},
+];
+const qD = [
+  {id:'D1', t:'Exposure to heretical teachings has caused confusion about core Christian doctrines among Gen Z members I know.'},
+  {id:'D2', t:'Gen Z members influenced by heretical teachings exhibit declining commitment to regular prayer, Bible study, and church attendance.'},
+  {id:'D3', t:'Heretical teachings have led to moral compromises (e.g., sexual immorality, dishonesty) among Gen Z in my church.'},
+  {id:'D4', t:'Gen Z members who embrace heretical teachings become resistant to correction by pastors and church leaders.'},
+  {id:'D5', t:'Heretical teachings have contributed to Gen Z members leaving the local church entirely.'},
+  {id:'D6', t:'Gen Z members exposed to prosperity gospel develop unrealistic spiritual expectations and spiritual disappointment when wealth does not follow.'},
+  {id:'D7', t:'Heretical teachings have negatively affected the evangelism and witnessing efforts of Gen Z church members.'},
+  {id:'D8', t:'Families and friendships in the church have been strained or broken due to disagreements arising from heretical beliefs held by Gen Z members.'},
+  {id:'D9', t:'Gen Z members who consume heretical content online gradually lose confidence in the authority of the Bible.'},
+  {id:'D10',t:'Heretical teachings have caused spiritual depression or crisis of faith among Gen Z members I know.'},
+];
+const qE = [
+  {id:'E1', t:'My church has a deliberate and consistent doctrinal teaching programme for Gen Z members.'},
+  {id:'E2', t:'Pastors and church leaders in my church regularly address heretical teachings by name in their sermons and teaching sessions.'},
+  {id:'E3', t:'My church has a structured discipleship or mentorship programme specifically designed for Gen Z members.'},
+  {id:'E4', t:'Church leaders in my church are adequately equipped to identify and address contemporary heretical teachings.'},
+  {id:'E5', t:'My church uses digital platforms (social media, WhatsApp, podcasts) to provide sound doctrinal content for Gen Z.'},
+  {id:'E6', t:'My church encourages Gen Z members to verify all spiritual content they consume online against the standard of Scripture.'},
+  {id:'E7', t:'My church has responded effectively to the challenge of heretical teachings among its Gen Z members.'},
+  {id:'E8', t:'There is a need for greater collaboration between churches in Ibadan North LGA to address heretical teachings among Gen Z.'},
+  {id:'E9', t:'Formal theological/Bible education should be made more accessible to Gen Z in Ibadan North LGA.'},
+  {id:'E10',t:'The challenge of heretical teachings among Gen Z is treated as a priority by church leadership in my congregation.'},
+];
+const qF = [
+  {id:'F1', t:'Regular systematic Bible teaching and doctrinal instruction tailored specifically for Gen Z would significantly reduce their susceptibility to heretical teachings.'},
+  {id:'F2', t:'Establishing a structured catechism (basic doctrinal instruction) programme for new converts and young church members is essential for combating heresy.'},
+  {id:'F3', t:'Churches should train and equip Gen Z members with the critical thinking and biblical discernment skills needed to evaluate online spiritual content.'},
+  {id:'F4', t:'Church leaders should leverage social media and digital platforms to create and distribute sound, engaging, and doctrinally accurate theological content for Gen Z.'},
+  {id:'F5', t:'Mentorship and one-on-one discipleship relationships between mature church members and Gen Z believers are an effective tool for doctrinal formation.'},
+  {id:'F6', t:'Churches in Ibadan North LGA should collaborate to organise joint theological training, seminars, and conferences for Gen Z church members.'},
+  {id:'F7', t:'Theological institutions and Bible colleges should develop short-course or online programmes in basic Christian doctrine accessible to Gen Z.'},
+  {id:'F8', t:'Parents and family units have a vital role in providing early doctrinal formation that guards Gen Z against heretical teachings.'},
+  {id:'F9', t:'Churches should establish small group fellowship structures in which Gen Z members can study Scripture together under sound pastoral oversight.'},
+  {id:'F10',t:'There is sufficient commitment, capacity, and opportunity within churches in Ibadan North LGA to effectively combat heretical teachings among Gen Z.'},
+];
+
+const scaleAgree = ['SA','A','U','D','SD'];
+const scaleFreq  = ['VO','O','S','R','N'];
+
+/* ── BUILD LIKERT TABLES ── */
+function buildTable(questions, tbodyId, scale){
+  const tbody = document.querySelector('#'+tbodyId+' tbody');
+  questions.forEach(q => {
+    const tr = document.createElement('tr');
+    tr.dataset.id = q.id;
+    let cells = `<td><span class="row-n">${q.id}.</span>${q.t}</td>`;
+    scale.forEach(v => {
+      cells += `<td><input class="lk-radio" type="radio" name="${q.id}" value="${v}"/></td>`;
+    });
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+  // Highlight row on selection
+  tbody.addEventListener('change', e => {
+    if(e.target.classList.contains('lk-radio')){
+      const row = e.target.closest('tr');
+      row.classList.add('answered');
+    }
+  });
+}
+buildTable(qB,'tB',scaleAgree);
+buildTable(qC,'tC',scaleAgree);
+buildTable(qD,'tD',scaleFreq);
+buildTable(qE,'tE',scaleAgree);
+buildTable(qF,'tF',scaleAgree);
+
+/* ── PILL TOGGLE ── */
+document.querySelectorAll('.pill-grid').forEach(grid => {
+  grid.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const name = pill.querySelector('input').name;
+      grid.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+      pill.classList.add('on');
+      pill.querySelector('input').checked = true;
+      const grp = pill.closest('.q-grp');
+      if(grp) grp.classList.remove('bad');
+    });
+  });
+});
+
+/* ── PROGRESS ── */
+const SEC_LABELS = {
+  A:'Section A — Demographic Information',
+  B:'Section B — Awareness & Identification',
+  C:'Section C — Factors & Susceptibility',
+  D:'Section D — Impact on Spiritual Life',
+  E:'Section E — Current Church Response',
+  F:'Section F — Prospects & Solutions',
+  G:'Section G — Open-Ended Questions'
+};
+const SECS = ['A','B','C','D','E','F','G'];
+let stored = {};
+
+function setProgress(sec){
+  const idx = SECS.indexOf(sec);
+  document.getElementById('prog-fill').style.width = ((idx+1)/SECS.length*100)+'%';
+  document.getElementById('prog-title').textContent = SEC_LABELS[sec];
+  document.getElementById('prog-frac').textContent = (idx+1)+' / '+SECS.length;
+}
+
+/* ── VALIDATION ── */
+function validateSec(sec){
+  if(sec === 'A'){
+    let ok = true;
+    ['gender','age','edu','denom','faith_yrs','role'].forEach(name => {
+      const grid = document.querySelector(`[data-name="${name}"]`);
+      const grp  = grid.closest('.q-grp');
+      if(!document.querySelector(`input[name="${name}"]:checked`)){
+        grp.classList.add('bad'); ok = false;
+      } else grp.classList.remove('bad');
+    });
+    if(!ok){ scrollToFirst('.q-grp.bad'); return false; }
+    return true;
+  }
+  if(['B','C','D','E','F'].includes(sec)){
+    const map = {B:qB,C:qC,D:qD,E:qE,F:qF};
+    const missing = map[sec].filter(q => !document.querySelector(`input[name="${q.id}"]:checked`));
+    if(missing.length){
+      alert(`⚠ Please answer all ${missing.length} unanswered item(s) in this section before proceeding.`);
+      // scroll to first unanswered row
+      const firstRow = document.querySelector(`tr[data-id="${missing[0].id}"]`);
+      if(firstRow) firstRow.scrollIntoView({behavior:'smooth',block:'center'});
+      return false;
+    }
+    return true;
+  }
+  if(sec === 'G'){
+    let ok = true;
+    ['G1','G2','G3','G4'].forEach(name => {
+      const ta  = document.querySelector(`textarea[name="${name}"]`);
+      const grp = ta.closest('.q-grp');
+      if(!ta.value.trim()){ grp.classList.add('bad'); ok=false; }
+      else grp.classList.remove('bad');
+    });
+    if(!ok){ scrollToFirst('.q-grp.bad'); return false; }
+    return true;
+  }
+  return true;
+}
+
+function scrollToFirst(sel){
+  const el = document.querySelector(sel);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ── NAVIGATION ── */
+function nextSec(from, to){
+  if(!validateSec(from)) return;
+  collectSection(from);
+  document.getElementById('sec-'+from).classList.remove('visible');
+  document.getElementById('sec-'+to).classList.add('visible');
+  setProgress(to);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevSec(from, to){
+  document.getElementById('sec-'+from).classList.remove('visible');
+  document.getElementById('sec-'+to).classList.add('visible');
+  setProgress(to);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── COLLECT DATA ── */
+function collectSection(sec){
+  if(sec==='A'){
+    ['gender','age','edu','denom','faith_yrs','role'].forEach(n=>{
+      const el = document.querySelector(`input[name="${n}"]:checked`);
+      stored[n] = el ? el.value : '';
+    });
+  }
+  const map = {B:qB,C:qC,D:qD,E:qE,F:qF};
+  if(map[sec]) map[sec].forEach(q=>{
+    const el = document.querySelector(`input[name="${q.id}"]:checked`);
+    stored[q.id] = el ? el.value : '';
+  });
+  if(sec==='G'){
+    ['G1','G2','G3','G4','G5'].forEach(n=>{
+      const el = document.querySelector(`textarea[name="${n}"]`);
+      stored[n] = el ? el.value.trim() : '';
+    });
+  }
+}
+
+/* ── SUBMIT ── */
+function submitForm(){
+  if(!validateSec('G')) return;
+  collectSection('G');
+  // also collect remaining likert if not already
+  ['B','C','D','E','F'].forEach(s=>collectSection(s));
+  stored['submitted_at'] = new Date().toISOString();
+
+  // Hide form, show thank you
+  document.getElementById('page-hero').style.display='none';
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('sticky-header').style.display='none';
+  document.getElementById('ty-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function downloadResponses(){
+  const blob = new Blob([JSON.stringify(stored,null,2)],{type:'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download='my_questionnaire_response.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ── INIT ── */
+setProgress('A');
+</script>
+</body>
+</html>
